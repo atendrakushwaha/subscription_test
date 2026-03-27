@@ -1,18 +1,17 @@
+// src/users/users.module.ts
 import { Module } from '@nestjs/common';
-import { UsersController } from './users.controller';
-import { UsersService } from './users.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { UsersService } from './users.service';
 import { User } from './entity/users.intity';
-
+import { Subscription } from 'src/subscriptions/entity/subscription.entity';
 import { UsagesModule } from 'src/usages/usages.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User]),
-    UsagesModule
+    TypeOrmModule.forFeature([User, Subscription]), // ✅ Subscription repository included
+    UsagesModule, // ✅ UsagesService + UsageRepository available
   ],
-  controllers: [UsersController],
   providers: [UsersService],
-  exports: [UsersService]
+  exports: [UsersService],
 })
 export class UsersModule {}

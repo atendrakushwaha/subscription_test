@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreatePlanDto } from './dto/createplan.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Plans } from './entity/plans.entity';
-import { Repository } from 'typeorm/browser/repository/Repository.js';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class PlansService {

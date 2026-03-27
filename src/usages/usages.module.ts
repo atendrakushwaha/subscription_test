@@ -1,16 +1,12 @@
+// src/usages/usages.module.ts
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsagesService } from './usages.service';
-import { UsagesController } from './usages.controller';
-import { Type } from 'class-transformer';
 import { Usage } from './entity/usages.entity';
-import { TypeOrmModule } from '@nestjs/typeorm/dist/typeorm.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Usage])
-  ],
+  imports: [TypeOrmModule.forFeature([Usage])],
   providers: [UsagesService],
-  controllers: [UsagesController],
-  exports: [UsagesService]
+  exports: [UsagesService, TypeOrmModule], // ✅ Export repository and service
 })
 export class UsagesModule {}
